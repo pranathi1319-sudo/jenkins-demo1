@@ -4,17 +4,17 @@ pipeline {
     stages {
         stage('Clone Repository') {
             steps {
-               git 'https://github.com/pranathi1319-sudo/git_dir_demo.git'
+               git 'https://github.com/pranathi1319-sudo/jenkins-demo1.git'
             }
         }
         stage('Build Docker Image') {
             steps {
-                bat 'docker build -t web-image-app .'
+                bat 'docker build -t web-image .'
             }
         }
         stage('Run Docker Container') {
             steps {
-                bat 'docker run -d -p 8090:80 web-image-app'
+                bat 'docker run -d -p 8091:80 web-image-app'
             }
         }
     }
